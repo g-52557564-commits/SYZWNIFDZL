@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kuiz Projek Brief RBT Tingkatan 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef5ff;
+            padding: 10px;
+        }
+        
+        .wrap {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px #aaa;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        #bar {
+            height: 18px;
+            background: #ddd;
+            border-radius: 9px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        #fill {
+            height: 100%;
+            width: 0;
+            background: #4caf50;
+            transition: width 0.3s ease;
+        }
+        
+        #num {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        #q {
+            font-size: 18px;
+            color: #333;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        #opts {
+            margin: 15px 0;
+        }
+        
+        button.opt {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #1976d2;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-align: left;
+        }
+        
+        button.opt:hover:not(:disabled) {
+            background: #0d47a1;
+        }
+        
+        button.opt:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+        
+        #msg {
+            font-weight: bold;
+            margin: 15px 0;
+            font-size: 16px;
+            min-height: 20px;
+        }
+        
+        #next {
+            display: none;
+            padding: 12px 30px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+        
+        #next:hover {
+            background: #388e3c;
+        }
+        
+        .results {
+            text-align: center;
+        }
+        
+        .results h2 {
+            color: #1565c0;
+            margin: 20px 0;
+            font-size: 28px;
+        }
+        
+        .results button {
+            padding: 12px 30px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .results button:hover {
+            background: #0d47a1;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>🎮 Kuiz Projek Brief RBT Tingkatan 1</h1>
+        <div id="bar">
+            <div id="fill"></div>
+        </div>
+        <p id="num"></p>
+        <h3 id="q"></h3>
+        <div id="opts"></div>
+        <p id="msg"></p>
+        <button id="next" onclick="nextQ()">Soalan Seterusnya ➜</button>
+    </div>
+
+    <script>
+        const data = [
+            {q: 'Apakah yang dimaksudkan dengan projek brief?', o: ['Lakaran awal produk', 'Proses perbincangan awal antara pengurus projek dan pelanggan', 'Kaedah menghasilkan produk', 'Proses memasarkan produk'], a: 1},
+            {q: 'Apakah tujuan utama projek brief?', o: ['Mengiklankan produk', 'Mendapatkan maklumat lengkap daripada pelanggan mengenai produk yang diinginkan', 'Menjual produk kepada pelanggan', 'Mengurangkan kos pengeluaran'], a: 1},
+            {q: 'Antara berikut, yang manakah BUKAN ciri-ciri projek brief?', o: ['Tajuk projek', 'Lakaran idea', 'Kriteria produk', 'Jadual waktu peperiksaan'], a: 3},
+            {q: 'Siapakah yang berinteraksi dengan pelanggan semasa penyediaan projek brief?', o: ['Jurujual', 'Pengurus projek', 'Jurutera', 'Pembekal'], a: 1},
+            {q: 'Tajuk projek hendaklah merujuk kepada ________.', o: ['Kos produk', 'Produk yang ingin dihasilkan', 'Bilangan pekerja', 'Tempoh pemasaran'], a: 1},
+            {q: 'Gambaran keseluruhan projek mengandungi maklumat tentang ________.', o: ['Pengurusan projek dan gambar awal produk', 'Jadual peperiksaan', 'Bilangan murid', 'Lokasi kilang'], a: 0},
+            {q: 'Kriteria produk merujuk kepada ________.', o: ['Elemen dan prinsip reka bentuk', 'Harga jualan', 'Bilangan pekerja', 'Nama syarikat'], a: 0},
+            {q: 'Perancangan dalam pengurusan projek merangkumi perkara berikut, KECUALI.', o: ['Skop projek', 'Kos projek', 'Jadual kerja', 'Warna kegemaran pelanggan'], a: 3},
+            {q: 'Apakah tujuan analisis kajian reka bentuk produk dan pasaran?', o: ['Menentukan lokasi sekolah', 'Mengenal pasti produk sedia ada dan kehendak pelanggan', 'Keputusan peperiksaan', 'Jadual waktu'], a: 1},
+            {q: 'Lakaran idea dihasilkan berdasarkan ________.', o: ['Analisis produk yang telah dibuat', 'Harga bahan', 'Bilangan pekerja', 'Lokasi kilang'], a: 0},
+            {q: 'Apakah yang dimaksudkan dengan mock-up?', o: ['Produk siap', 'Model awal yang memberi gambaran fizikal', 'Buku panduan', 'Lukisan teknikal'], a: 1},
+            {q: 'Model berfungsi digunakan untuk ________.', o: ['Menguji fungsi sebenar produk', 'Mengiklankan', 'Mengira untung', 'Menentukan harga'], a: 0},
+            {q: 'Apakah yang dimaksudkan dengan penyataan masalah?', o: ['Senarai bahan', 'Isu atau keperluan yang perlu diselesaikan', 'Harga', 'Bilangan pelanggan'], a: 1},
+            {q: 'Yang manakah merupakan kriteria pertimbangan utama?', o: ['Fungsi', 'Hobi pengguna', 'Warna guru', 'Nama sekolah'], a: 0},
+            {q: 'Borang projek brief digunakan untuk ________.', o: ['Merekod jawapan hasil komunikasi dengan pelanggan', 'Jadual peperiksaan', 'Menentukan gred', 'Menyimpan resit'], a: 0},
+            {q: 'Maklumat projek brief disaring bagi memastikan ________.', o: ['Maklumat memenuhi kehendak pelanggan', 'Harga murah', 'Pekerja bertambah', 'Produk dipasarkan'], a: 0},
+            {q: 'Contoh maklumat di bawah kriteria Kos ialah...', o: ['Kos pengeluaran minimum RM15.00', 'Berat ringan', 'Mudah disimpan', 'Pelbagai warna'], a: 0},
+            {q: 'Contoh maklumat di bawah kriteria Kuantiti ialah...', o: ['100 unit (fasa pertama)', 'Bentuk geometri', 'Ringan', 'Berkualiti tinggi'], a: 0},
+            {q: 'Contoh maklumat di bawah kriteria Jangka masa ialah...', o: ['Berat <1kg', 'Jangka waktu 40 jam', 'Kos maksimum RM20', 'Pelbagai warna'], a: 1},
+            {q: 'Mengapakah proses menyaring maklumat penting?', o: ['Memastikan maklumat lengkap dan relevan', 'Tambah pekerja', 'Kurang pelanggan', 'Tentukan harga sahaja'], a: 0}
+        ];
+
+        // Shuffle questions
+        data.sort(() => Math.random() - 0.5);
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function displayQuestion() {
+            const progressPercent = (currentQuestion / data.length) * 100;
+            document.getElementById('fill').style.width = progressPercent + '%';
+
+            const question = data[currentQuestion];
+            document.getElementById('num').innerText = `Soalan ${currentQuestion + 1} / ${data.length}`;
+            document.getElementById('q').innerText = question.q;
+            document.getElementById('opts').innerHTML = '';
+            document.getElementById('msg').innerText = '';
+            document.getElementById('next').style.display = 'none';
+
+            question.o.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'opt';
+                button.textContent = String.fromCharCode(65 + index) + '. ' + option;
+                button.onclick = () => checkAnswer(index, question.a);
+                document.getElementById('opts').appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex, correctIndex) {
+            const messageEl = document.getElementById('msg');
+            const buttons = document.querySelectorAll('.opt');
+
+            if (selectedIndex === correctIndex) {
+                messageEl.innerHTML = '✅ Betul!';
+                messageEl.style.color = '#4caf50';
+                score++;
+                document.getElementById('next').style.display = 'inline-block';
+            } else {
+                messageEl.innerHTML = '❌ Jawapan Salah! Sila cuba semula.';
+                messageEl.style.color = '#f44336';
+            }
+
+            buttons.forEach(btn => btn.disabled = true);
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion >= data.length) {
+                showResults();
+            } else {
+                displayQuestion();
+            }
+        }
+
+        function showResults() {
+            const percentage = Math.round((score / data.length) * 100);
+            let message = '';
+
+            if (percentage === 100) {
+                message = '🏆 Sempurna! Anda mahir dalam Projek Brief RBT!';
+            } else if (percentage >= 80) {
+                message = '🎉 Cemerlang! Anda memahami Projek Brief RBT dengan baik!';
+            } else if (percentage >= 60) {
+                message = '👍 Baik! Teruskan belajar untuk meningkatkan pemahaman.';
+            } else {
+                message = '📚 Sila belajar semula dan cuba lagi.';
+            }
+
+            document.querySelector('.wrap').innerHTML = `
+                <div class="results">
+                    <h1>🎉 Kuiz Selesai!</h1>
+                    <h2>${message}</h2>
+                    <h3>Markah: ${score} / ${data.length} (${percentage}%)</h3>
+                    <button onclick="location.reload()">Main Semula</button>
+                </div>
+            `;
+        }
+
+        // Start the quiz
+        displayQuestion();
+    </script>
+</body>
+</html>
